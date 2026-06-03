@@ -1,0 +1,38 @@
+2026-06-03 20:37:55,851 [INFO] ==================================================
+2026-06-03 20:37:55,851 [INFO] ETL PIPELINE STARTED
+2026-06-03 20:37:55,851 [INFO] ==================================================
+2026-06-03 20:37:55,851 [INFO] [EXTRACT] Читаем файл: data/netflix_titles.csv
+2026-06-03 20:37:56,016 [INFO] [EXTRACT] Загружено строк: 8807, колонок: 12
+2026-06-03 20:37:56,016 [INFO] [EXTRACT] Колонки: ['show_id', 'type', 'title', 'director', 'cast', 'country', 'date_added', 'release_year', 'rating', 'duration', 'listed_in', 'description']
+2026-06-03 20:37:56,021 [INFO] [TRANSFORM] Начало трансформации
+2026-06-03 20:37:56,041 [INFO] [TRANSFORM] Удалено дубликатов: 0
+2026-06-03 20:37:56,046 [INFO] [TRANSFORM] Пропущенных значений до очистки: 4307
+2026-06-03 20:37:56,056 [INFO] [TRANSFORM] Пропущенных значений после очистки: 3
+2026-06-03 20:37:56,084 [INFO] [TRANSFORM] Колонка date_added конвертирована в дату
+2026-06-03 20:37:56,122 [INFO] [TRANSFORM] Колонка duration разделена на duration_value и duration_unit
+2026-06-03 20:37:56,135 [INFO] [TRANSFORM] Добавлена колонка primary_genre
+2026-06-03 20:37:56,135 [INFO] [TRANSFORM] Добавлена колонка content_type
+2026-06-03 20:37:56,184 [INFO] [LOAD] Сохраняем CSV: output/processed.csv
+2026-06-03 20:37:56,345 [INFO] [LOAD] CSV сохранён. Строк: 8797
+2026-06-03 20:37:56,345 [INFO] [LOAD] Загружаем в SQLite: output/netflix.db
+2026-06-03 20:37:56,445 [INFO] [LOAD] Записей в БД: 8797
+2026-06-03 20:37:56,462 [INFO] [LOAD] Топ жанры:
+           primary_genre  count
+                  Dramas   1600
+                Comedies   1210
+      Action & Adventure    859
+           Documentaries    829
+  International TV Shows    773
+Children & Family Movies    605
+          Crime TV Shows    399
+                Kids' TV    386
+         Stand-Up Comedy    334
+           Horror Movies    275
+2026-06-03 20:37:56,467 [INFO] [LOAD] Фильмы vs Сериалы:
+content_type  count
+        film   6131
+      series   2666
+2026-06-03 20:37:56,475 [INFO] [LOAD] SQLite БД сохранена: output/netflix.db
+2026-06-03 20:37:56,475 [INFO] ==================================================
+2026-06-03 20:37:56,475 [INFO] ETL PIPELINE COMPLETED SUCCESSFULLY
+2026-06-03 20:37:56,475 [INFO] ==================================================
